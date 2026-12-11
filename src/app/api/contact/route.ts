@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  MAX_TEXT,
+  ORGANIZATION_VALUES,
+  SERVICE_VALUES,
+} from "@/lib/contact-options";
 
 interface ContactPayload {
   name?: string;
@@ -8,6 +13,10 @@ interface ContactPayload {
   specialty?: string;
   supportNeeded?: string;
   message?: string;
+  specialtyDetail?: string;
+  services?: unknown;
+  workload?: string;
+  context?: string;
   companyWebsite?: string; // honeypot
   formStartedAt?: number;
 }
@@ -47,8 +56,19 @@ export async function POST(request: NextRequest) {
   const organizationName = (body.organizationName ?? "").trim();
   const phone = (body.phone ?? "").trim();
   const specialty = (body.specialty ?? "").trim();
-  const supportNeeded = (body.supportNeeded ?? "").trim();
+  const supportNeededRaw = (body.supportNeeded ?? "").trim();
   const message = (body.message ?? "").trim();
+  const specialtyDetail = (body.specialtyDetail ?? "").trim();
+  const workload = (body.workload ?? "").trim();
+  const context = (body.context ?? "").trim();
+  const services = Array.isArray(body.services)
+    ? body.services.filter(
+        (s): s is string => typeof s === "string" && SERVICE_VALUES.includes(s)
+      )
+    : [];
+  // Legacy clients send a single supportNeeded string; the wizard sends services[].
+  const supportNeeded =
+    services.length > 0 ? services.join(", ") : supportNeededRaw;
 
   if (name.length < 2) errors.name = "Enter your full name.";
   if (!EMAIL_REGEX.test(workEmail)) {
@@ -57,11 +77,24 @@ export async function POST(request: NextRequest) {
   if (organizationName.length < 2) {
     errors.organizationName = "Enter your practice or agency name.";
   }
-  if (!specialty) errors.specialty = "Select your organization type.";
+  if (!specialty || !ORGANIZATION_VALUES.includes(specialty)) {
+    errors.specialty = "Select your organization type.";
+  }
   if (!supportNeeded) errors.supportNeeded = "Select the support you need.";
-  if (message.length < 10) {
-    errors.message =
-      "Enter a brief business inquiry (minimum 10 characters, without patient details).";
+  // The wizard collects free text in optional fields; only cap their length.
+  for (const [key, value] of Object.entries({
+    message,
+    workload,
+    context,
+    specialtyDetail,
+  })) {
+    if (value.length > MAX_TEXT) {
+      errors[key] = `Please keep this under ${MAX_TEXT} characters.`;
+    }
+  }
+  if (name.length > 200) errors.name = "Enter your full name.";
+  if (organizationName.length > 200) {
+    errors.organizationName = "Enter your practice or agency name.";
   }
 
   if (Object.keys(errors).length > 0) {
@@ -98,7 +131,11 @@ export async function POST(request: NextRequest) {
         phone: phone || undefined,
         specialty,
         supportNeeded,
-        message,
+        services: services.length > 0 ? services : undefined,
+        specialtyDetail: specialtyDetail || undefined,
+        workload: workload || undefined,
+        context: context || undefined,
+        message: message || undefined,
       }),
     });
 
