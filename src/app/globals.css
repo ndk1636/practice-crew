@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy: #102943;
+  --color-teal: #007f7a;
+  --color-teal-hover: #006662;
+  --color-mint: #eaf6f4;
+  --color-mint-soft: #f5faf9;
+  --color-slate: #40566a;
+  --color-border: #d6e3e6;
+  --color-white: #ffffff;
+}
+
+@theme inline {
+  --color-navy: var(--color-navy);
+  --color-teal: var(--color-teal);
+  --color-teal-hover: var(--color-teal-hover);
+  --color-mint: var(--color-mint);
+  --color-mint-soft: var(--color-mint-soft);
+  --color-slate: var(--color-slate);
+  --color-border: var(--color-border);
+
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: var(--color-slate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: var(--color-slate);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Visible keyboard focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@keyframes pc-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-pc-marquee {
+  animation: pc-marquee 28s linear infinite;
+}
+
+.animate-pc-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pc-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pc-float {
+  animation: pc-float 5.5s ease-in-out infinite;
+}
+
+.animate-pc-float-delayed {
+  animation: pc-float 6.2s ease-in-out 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pc-marquee,
+  .animate-pc-float,
+  .animate-pc-float-delayed {
+    animation: none !important;
+  }
+}

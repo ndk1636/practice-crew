@@ -1,0 +1,16 @@
+{
+  "name": "PracticeCrew — Healthcare Virtual Assistants",
+  "short_name": "PracticeCrew",
+  "description": "Dedicated healthcare virtual assistants for US medical practices, home health agencies, and home care agencies.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#102943",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
