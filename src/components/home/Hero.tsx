@@ -1,25 +1,9 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarBlank,
-  Check,
-  FileText,
-  PhoneCall,
-  ShieldCheck,
-  UsersThree,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 import { BookingButton } from "@/components/home/BookingButton";
+import { HeroWorkspaceVisual } from "@/components/home/HeroWorkspaceVisual";
 import { HERO_CONTENT } from "@/lib/home-content";
-
-const CAPABILITIES = [
-  { icon: PhoneCall, label: "Answer Patient Calls" },
-  { icon: CalendarBlank, label: "Schedule Appointments" },
-  { icon: UsersThree, label: "Process Referrals" },
-  { icon: ShieldCheck, label: "Verify Insurance" },
-  { icon: FileText, label: "Back-Office Support" },
-] as const;
 
 export function Hero() {
   return (
@@ -86,44 +70,9 @@ export function Hero() {
             </ul>
           </div>
 
-          {/* Right Column: Seamless Portrait + Overlapping Capabilities Card */}
+          {/* Right Column: Interactive Healthcare Workspace Scene */}
           <div className="relative lg:col-span-7">
-            <div className="relative flex flex-col gap-5 sm:block">
-              {/* Portrait Image Frame */}
-              <div className="relative overflow-hidden rounded-2xl bg-mint shadow-[0_24px_56px_-24px_rgba(16,41,67,0.22)] aspect-[4/3] sm:ml-14 lg:ml-24">
-                <Image
-                  src="/photos/hero-healthcare-va.jpg"
-                  alt="Dedicated healthcare virtual assistant wearing a headset at a bright modern desk with laptop screen angled away"
-                  width={1200}
-                  height={900}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="h-full w-full object-cover object-center"
-                />
-                {/* Soft left fade on desktop for seamless integration */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-mint/45 to-transparent sm:block"
-                />
-              </div>
-
-              {/* Clean Floating Vertical Capabilities Card */}
-              <div className="rounded-xl border border-border bg-white/95 p-3 shadow-[0_18px_40px_-16px_rgba(16,41,67,0.18)] backdrop-blur-sm sm:absolute sm:top-1/2 sm:left-0 sm:w-60 sm:-translate-y-1/2 lg:w-64">
-                <ul className="divide-y divide-border/75">
-                  {CAPABILITIES.map(({ icon: Icon, label }) => (
-                    <li
-                      key={label}
-                      className="flex items-center gap-3 px-2 py-2.5 text-[0.8125rem] font-semibold text-navy"
-                    >
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-mint text-teal">
-                        <Icon size={15} weight="duotone" aria-hidden="true" />
-                      </span>
-                      <span>{label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            <HeroWorkspaceVisual />
           </div>
         </div>
       </div>
