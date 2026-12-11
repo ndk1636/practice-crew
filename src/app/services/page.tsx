@@ -1,13 +1,14 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
-import { ServiceIcon } from "@/components/icons/ServiceIcons";
+import { InteractiveServiceGrid } from "@/components/services/InteractiveServiceGrid";
+import { ServiceFlowStrip } from "@/components/services/ServiceFlowStrip";
+import { ServicesHeroVisual } from "@/components/services/ServicesHeroVisual";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { ServiceCatalogJsonLd } from "@/lib/seo/json-ld";
@@ -31,7 +32,7 @@ export default async function ServicesOverviewPage() {
       <main id="main-content" className="flex-1">
         {/* Hub Hero */}
         <section className="border-b border-border bg-gradient-to-b from-white to-mint-soft/55 py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -40,11 +41,11 @@ export default async function ServicesOverviewPage() {
             />
 
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-5">
                 <p className="border-l-2 border-teal pl-3 text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
                   PracticeCrew Services
                 </p>
-                <h1 className="mt-4 font-display text-[2.25rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-navy sm:text-[3.05rem]">
+                <h1 className="mt-4 font-display text-[2.25rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-navy sm:text-[3.05rem] lg:text-[2.75rem] xl:text-[3.05rem]">
                   Healthcare virtual assistant services built around daily clinic queues
                 </h1>
                 <p className="mt-5 max-w-2xl text-[1.0625rem] leading-[1.65] text-slate">
@@ -65,97 +66,23 @@ export default async function ServicesOverviewPage() {
                   </Link>
                 </div>
               </div>
-              <div className="lg:col-span-5">
-                <div className="overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
-                  <Image
-                    src="/photos/hero-healthcare-va.jpg"
-                    alt="Dedicated healthcare virtual assistant wearing a headset at a bright modern desk with laptop screen angled away"
-                    width={1200}
-                    height={900}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
+              <div className="lg:col-span-7">
+                <ServicesHeroVisual />
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4 Core Services Detailed Grid */}
-        <section
-          aria-labelledby="services-list-heading"
-          className="bg-white py-14 sm:py-18 lg:py-20"
-        >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
-            <h2 id="services-list-heading" className="sr-only">
-              Four core healthcare virtual assistant services
-            </h2>
+        <InteractiveServiceGrid services={services} />
 
-            <div className="grid gap-8 md:grid-cols-2">
-              {services.map((service, idx) => (
-                <article
-                  key={service.slug}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-white p-7 transition-colors hover:border-teal/40 sm:p-8"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-mint">
-                        <ServiceIcon iconKey={service.iconKey} />
-                      </span>
-                      <span className="font-display text-xs font-bold tracking-wider text-teal uppercase">
-                        0{idx + 1} &bull; Core Role
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-2xl font-bold text-navy">
-                      {service.navLabel}
-                    </h3>
-                    <p className="mt-2.5 text-[0.95rem] leading-relaxed text-slate">
-                      {service.valueProposition}
-                    </p>
-
-                    <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm text-navy">
-                      {service.tasks.map((task) => (
-                        <li key={task} className="flex items-start gap-2.5">
-                          <Check
-                            size={16}
-                            weight="bold"
-                            className="mt-0.5 shrink-0 text-teal"
-                            aria-hidden="true"
-                          />
-                          <span>{task}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7 border-t border-border pt-5">
-                    <Link
-                      href={service.href}
-                      className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-teal-hover"
-                    >
-                      <span>Explore {service.navLabel}</span>
-                      <ArrowRight
-                        size={15}
-                        weight="bold"
-                        aria-hidden="true"
-                        className="transition-transform duration-150 group-hover:translate-x-0.5"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ServiceFlowStrip services={services} />
 
         {/* Quick Comparison Matrix */}
         <section
           aria-labelledby="compare-services-heading"
           className="border-t border-border bg-white py-14"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="compare-services-heading"
               className="font-display text-2xl font-bold text-navy"
@@ -202,7 +129,7 @@ export default async function ServicesOverviewPage() {
 
         {/* Cross-Link to Home Health, Home Care & Who We Support */}
         <section className="border-t border-border bg-mint-soft/55 py-12">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2 className="font-display text-xl font-bold text-navy">
               Looking for Home Health or Home Care support?
             </h2>

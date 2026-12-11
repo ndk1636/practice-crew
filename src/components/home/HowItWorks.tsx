@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
   CalendarBlank,
   RocketLaunch,
@@ -14,11 +15,11 @@ export function HowItWorks() {
       aria-labelledby="how-it-works-heading"
       className="border-y border-border/70 bg-mint py-14 sm:py-16 lg:py-18"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Heading */}
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-teal-hover uppercase">
               How It Works
             </p>
             <h2
@@ -27,6 +28,12 @@ export function HowItWorks() {
             >
               A simple, clear hiring process
             </h2>
+            <Link
+              href="/how-it-works/"
+              className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-teal-hover underline-offset-4 hover:underline"
+            >
+              See the full hiring process
+            </Link>
           </div>
 
           {/* Right 3 Connected Icon Steps */}

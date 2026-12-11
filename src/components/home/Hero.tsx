@@ -12,7 +12,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden border-b border-border/80 bg-gradient-to-br from-white via-[#F6FBFA] to-mint"
     >
-      <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
           {/* Left Column: Two-Tone Editorial Headline & CTAs */}
           <div className="relative z-10 lg:col-span-5">
@@ -22,7 +22,7 @@ export function Hero() {
 
             <h1
               id="hero-heading"
-              className="mt-3.5 font-display text-[2.5rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-navy sm:text-[3.25rem] lg:text-[3.5rem]"
+              className="mt-3.5 font-display text-[2.5rem] leading-[1.06] font-extrabold tracking-[-0.03em] text-navy sm:text-[3.25rem] lg:text-[2.5rem] xl:text-[3.25rem]"
             >
               An extra teammate{" "}
               <span className="block">

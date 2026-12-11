@@ -12,7 +12,7 @@ export function FAQ() {
       aria-labelledby="faq-heading"
       className="bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">

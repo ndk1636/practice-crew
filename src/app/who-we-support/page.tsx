@@ -12,6 +12,7 @@ import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
+import { HubVisual } from "@/components/who-we-support/HubVisual";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getServices, getSpecialties } from "@/lib/wp/client";
@@ -39,7 +40,7 @@ export default async function WhoWeSupportOverviewPage() {
       <main id="main-content" className="flex-1">
         {/* Hub Hero */}
         <section className="border-b border-border bg-gradient-to-b from-white to-mint-soft/55 py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -47,8 +48,8 @@ export default async function WhoWeSupportOverviewPage() {
               ]}
             />
 
-            <div className="grid items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
                 <p className="text-xs font-bold tracking-[0.14em] text-teal uppercase">
                   Who We Support
                 </p>
@@ -60,12 +61,15 @@ export default async function WhoWeSupportOverviewPage() {
                   bottlenecks. Explore both agency workflows below to see how a
                   dedicated PracticeCrew VA supports your staff.
                 </p>
+                <div className="mt-7">
+                  <BookingButton
+                    location="who_we_support_hub_hero"
+                    className="px-6 py-3.5"
+                  />
+                </div>
               </div>
-              <div className="lg:col-span-4 lg:text-right">
-                <BookingButton
-                  location="who_we_support_hub_hero"
-                  className="px-6 py-3.5"
-                />
+              <div className="lg:col-span-5">
+                <HubVisual />
               </div>
             </div>
           </div>
@@ -76,14 +80,14 @@ export default async function WhoWeSupportOverviewPage() {
           aria-labelledby="agency-compare-heading"
           className="bg-white py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2 id="agency-compare-heading" className="sr-only">
               Compare Home Health and Home Care agency support
             </h2>
 
             <div className="grid gap-8 lg:grid-cols-2">
               {/* Home Health Card (Mint) */}
-              <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-teal/20 bg-mint">
+              <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-teal/20 bg-mint transition-shadow duration-300 hover:shadow-lg">
                 <div>
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -141,7 +145,7 @@ export default async function WhoWeSupportOverviewPage() {
               </article>
 
               {/* Home Care Card (Navy) */}
-              <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-navy bg-navy text-white">
+              <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-navy bg-navy text-white transition-shadow duration-300 hover:shadow-lg">
                 <div>
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -206,7 +210,7 @@ export default async function WhoWeSupportOverviewPage() {
           aria-labelledby="agency-decision-heading"
           className="border-t border-border bg-white py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="agency-decision-heading"
               className="font-display text-2xl font-bold text-navy"
@@ -237,7 +241,7 @@ export default async function WhoWeSupportOverviewPage() {
                     <td className="px-5 py-4">
                       <Link
                         href="/who-we-support/home-health/"
-                        className="font-semibold text-teal hover:text-teal-hover"
+                        className="inline-block py-1.5 font-semibold text-teal hover:text-teal-hover"
                       >
                         Home Health
                       </Link>
@@ -256,7 +260,7 @@ export default async function WhoWeSupportOverviewPage() {
                     <td className="px-5 py-4">
                       <Link
                         href="/who-we-support/home-care/"
-                        className="font-semibold text-teal hover:text-teal-hover"
+                        className="inline-block py-1.5 font-semibold text-teal hover:text-teal-hover"
                       >
                         Home Care
                       </Link>
@@ -270,7 +274,7 @@ export default async function WhoWeSupportOverviewPage() {
 
         {/* Cross-Link to Core Services */}
         <section className="border-t border-border bg-mint-soft/50 py-12">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2 className="font-display text-lg font-bold text-navy">
               Explore services across medical practices and agencies
             </h2>
@@ -288,7 +292,9 @@ export default async function WhoWeSupportOverviewPage() {
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

@@ -30,6 +30,13 @@ html {
   color: var(--color-slate);
 }
 
+/* Large desktop (1920x1080 and up): scale rem-based type and spacing slightly */
+@media (min-width: 1700px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

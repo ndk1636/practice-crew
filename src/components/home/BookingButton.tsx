@@ -37,6 +37,8 @@ interface BookingButtonProps {
   className?: string;
   showArrow?: boolean;
   onClick?: () => void;
+  /** Overrides the default booking destination. */
+  href?: string;
 }
 
 export function BookingButton({
@@ -46,8 +48,8 @@ export function BookingButton({
   className,
   showArrow = true,
   onClick,
+  href = BOOKING_CTA.href || BOOKING_CTA.fallbackHref,
 }: BookingButtonProps) {
-  const href = BOOKING_CTA.href || BOOKING_CTA.fallbackHref;
   const isExternalOrMail =
     href.startsWith("mailto:") || href.startsWith("http");
 

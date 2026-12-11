@@ -15,7 +15,7 @@ export function Boundaries() {
       aria-labelledby="boundaries-heading"
       className="overflow-hidden border-b border-border/70 bg-mint-soft/45 py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Headline + Clinical Control Callout */}
           <div className="lg:col-span-4">

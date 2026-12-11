@@ -1,20 +1,15 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarBlank,
-  Check,
-  RocketLaunch,
-  ShieldCheck,
-  UsersThree,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
+import { HeroScene } from "@/components/how-it-works/HeroScene";
+import { HiringJourney } from "@/components/how-it-works/HiringJourney";
+import { ResponsibilitySplit } from "@/components/how-it-works/ResponsibilitySplit";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
@@ -24,51 +19,6 @@ export const metadata = buildPageMetadata({
   canonicalPath: "/how-it-works/",
 });
 
-const HIRING_STAGES = [
-  {
-    number: "01",
-    icon: CalendarBlank,
-    title: "Discovery Call",
-    summary:
-      "We start with a focused 15-minute discovery call to understand your daily administrative bottlenecks—whether patient calls, referral logging, eligibility checks, caregiver scheduling, or back-office queues.",
-    whatHappens: [
-      "Review the primary administrative tasks you want to delegate",
-      "Clarify your practice or agency type and daily workflow rules",
-      "Identify escalation boundaries between admin work and clinical decisions",
-    ],
-    practiceRole:
-      "Share your highest-friction queues, coverage hours, and written protocols.",
-  },
-  {
-    number: "02",
-    icon: UsersThree,
-    title: "Matched Candidate Review",
-    summary:
-      "PracticeCrew aligns candidate experience to your healthcare specialty and administrative scope so your team can review and select your dedicated virtual assistant.",
-    whatHappens: [
-      "Review candidate background aligned to your front-desk, intake, or agency needs",
-      "Meet candidates and evaluate communication style and workflow fit",
-      "Confirm your selected teammate before onboarding begins",
-    ],
-    practiceRole:
-      "Interview matched candidates and confirm the right fit for your team.",
-  },
-  {
-    number: "03",
-    icon: RocketLaunch,
-    title: "Introduction & Launch",
-    summary:
-      "Once selected, your VA is introduced to your team and aligned to your written SOPs, approved system access permissions, and daily communication cadence.",
-    whatHappens: [
-      "Introduce your VA to key office, intake, or scheduling leads",
-      "Establish role-based access permissions and daily task-tracking habits",
-      "Launch day-to-day administrative execution with clear escalation paths",
-    ],
-    practiceRole:
-      "Provide approved SOPs, scripts, and designated system access permissions.",
-  },
-] as const;
-
 export default function HowItWorksPage() {
   return (
     <>
@@ -77,7 +27,7 @@ export default function HowItWorksPage() {
       <main id="main-content" className="flex-1">
         {/* 1. Mint Split Hero */}
         <section className="border-b border-border bg-mint py-12 text-navy sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -114,17 +64,7 @@ export default function HowItWorksPage() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-sm">
-                  <Image
-                    src="/photos/why-practicecrew-team.jpg"
-                    alt="Healthcare virtual assistant wearing a headset working at a bright modern office desk"
-                    width={1200}
-                    height={900}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
+                <HeroScene />
               </div>
             </div>
           </div>
@@ -132,10 +72,11 @@ export default function HowItWorksPage() {
 
         {/* 2. Three-Stage Detailed Hiring Journey */}
         <section
+          id="hiring-journey"
           aria-labelledby="stages-heading"
-          className="bg-white py-14 sm:py-18 lg:py-20"
+          className="scroll-mt-20 bg-white py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
                 Three Clear Stages
@@ -148,60 +89,13 @@ export default function HowItWorksPage() {
               </h2>
             </div>
 
-            <div className="mt-10 space-y-6">
-              {HIRING_STAGES.map(({ number, icon: Icon, title, summary, whatHappens, practiceRole }) => (
-                <article
-                  key={number}
-                  className="grid gap-6 rounded-2xl border border-border bg-white p-6 sm:p-8 lg:grid-cols-12"
-                >
-                  <div className="lg:col-span-5">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-teal">
-                        <Icon size={22} weight="duotone" aria-hidden="true" />
-                      </span>
-                      <span className="font-display text-sm font-extrabold text-teal">
-                        Stage {number}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-2xl font-bold text-navy">
-                      {title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate">
-                      {summary}
-                    </p>
-                  </div>
-
-                  <div className="border-t border-border pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-                    <h4 className="text-xs font-bold tracking-wider text-navy uppercase">
-                      What Happens in This Stage
-                    </h4>
-                    <ul className="mt-3.5 space-y-2.5 text-sm text-navy">
-                      {whatHappens.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Check
-                            size={16}
-                            weight="bold"
-                            className="mt-0.5 shrink-0 text-teal"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-5 rounded-xl bg-mint-soft px-4 py-3 text-xs leading-relaxed text-navy">
-                      <span className="font-bold">Your team&apos;s role: </span>
-                      {practiceRole}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <HiringJourney />
           </div>
         </section>
 
         {/* 3. Expectations & Clinical Control (Navy Band) */}
         <section className="bg-navy py-14 text-white sm:py-16">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#7CE0DB] uppercase">
@@ -230,10 +124,13 @@ export default function HowItWorksPage() {
                 />
               </Link>
             </div>
+            <ResponsibilitySplit />
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

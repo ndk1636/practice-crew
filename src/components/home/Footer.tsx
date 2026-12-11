@@ -12,7 +12,7 @@ import {
 export function Footer() {
   return (
     <footer className="border-t border-navy/10 bg-navy pb-20 text-white lg:pb-0">
-      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1200px] min-[1700px]:max-w-[1400px] min-[1700px]:px-10 px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & PHI Notice */}
           <div className="lg:col-span-4">
@@ -134,7 +134,7 @@ export function Footer() {
           <p>
             <a
               href={`mailto:${FOOTER_CONTENT.email}`}
-              className="transition-colors hover:text-white"
+              className="inline-block py-2 transition-colors hover:text-white"
             >
               {FOOTER_CONTENT.email}
             </a>

@@ -13,7 +13,7 @@ export function PricingTeaser() {
 
   return (
     <section aria-labelledby="pricing-teaser-heading" className="bg-white py-4">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-8 text-white sm:px-10 sm:py-9">
           {/* Subtle decorative teal arc */}
           <div

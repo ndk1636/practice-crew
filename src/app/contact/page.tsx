@@ -22,7 +22,7 @@ export default function ContactPage() {
 
       <main id="main-content" className="flex-1">
         <section className="bg-gradient-to-b from-mint-soft/60 to-white py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -54,7 +54,13 @@ export default function ContactPage() {
                     Request a 15-minute discovery call directly with our team.
                   </p>
                   <div className="mt-4">
-                    <BookingButton location="contact_page_card" />
+                    {/* Without a calendar URL, stay on this page and go to the form */}
+                    <BookingButton
+                      location="contact_page_card"
+                      href={
+                        process.env.NEXT_PUBLIC_BOOKING_URL || "#send-inquiry"
+                      }
+                    />
                   </div>
                 </div>
 
@@ -104,7 +110,10 @@ export default function ContactPage() {
 
               {/* Right Column: Accessible Business Inquiry Form */}
               <div className="lg:col-span-7">
-                <div className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8">
+                <div
+                  id="send-inquiry"
+                  className="scroll-mt-24 rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
+                >
                   <h2 className="font-display text-xl font-bold text-navy">
                     Send a business inquiry
                   </h2>

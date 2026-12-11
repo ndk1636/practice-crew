@@ -86,7 +86,7 @@ export function Header() {
             : "border-border/80 bg-white/95 backdrop-blur-sm"
         )}
       >
-        <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[76px] max-w-[1200px] min-[1700px]:max-w-[1400px] min-[1700px]:px-10 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             className="inline-flex min-h-[44px] items-center rounded-lg py-1"
@@ -238,14 +238,12 @@ export function Header() {
               How It Works
             </Link>
 
-            {HOME_FLAGS.SHOW_PRICING && (
-              <Link
-                href={SITE_LINKS.pricing}
-                className="inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[0.9375rem] font-medium text-navy transition-colors duration-150 hover:bg-mint-soft hover:text-teal"
-              >
-                Pricing
-              </Link>
-            )}
+            <Link
+              href={HOME_FLAGS.SHOW_PRICING ? SITE_LINKS.pricing : "/#pricing"}
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[0.9375rem] font-medium text-navy transition-colors duration-150 hover:bg-mint-soft hover:text-teal"
+            >
+              Pricing
+            </Link>
 
             <Link
               href={SITE_LINKS.about}
@@ -365,15 +363,13 @@ export function Header() {
                   >
                     How It Works
                   </Link>
-                  {HOME_FLAGS.SHOW_PRICING && (
-                    <Link
-                      href={SITE_LINKS.pricing}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[0.95rem] font-medium text-navy hover:bg-mint-soft"
-                    >
-                      Pricing
-                    </Link>
-                  )}
+                  <Link
+                    href={HOME_FLAGS.SHOW_PRICING ? SITE_LINKS.pricing : "/#pricing"}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[0.95rem] font-medium text-navy hover:bg-mint-soft"
+                  >
+                    Pricing
+                  </Link>
                   <Link
                     href={SITE_LINKS.about}
                     onClick={() => setMobileOpen(false)}

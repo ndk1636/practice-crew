@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,21 +11,24 @@ import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
 import { ServiceIcon } from "@/components/icons/ServiceIcons";
+import { FrontDeskHero, FrontDeskScene } from "@/components/service-pages/FrontDeskVisuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
-import { InnerFaqList } from "@/components/inner/InnerFaqList";
-import { FaqJsonLd } from "@/lib/seo/json-ld";
+import { ServiceFaq } from "@/components/service-pages/ServiceFaq";
+import { WorkflowStepper } from "@/components/service-pages/WorkflowStepper";
+import { FaqJsonLd, ServiceJsonLd } from "@/lib/seo/json-ld";
 import type { ServiceItem } from "@/lib/wp/types";
 
 export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
   return (
     <>
       <FaqJsonLd faqs={service.faqs} />
+      <ServiceJsonLd service={service} />
       <Header />
 
       <main id="main-content" className="flex-1">
         {/* 1. Hero Section */}
         <section className="border-b border-border bg-gradient-to-b from-white to-mint-soft/45 py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -68,46 +70,8 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                 </div>
               </div>
 
-              {/* Right: Editorial Photography for Virtual Medical Receptionist or Role Scope Summary */}
               <div className="lg:col-span-5">
-                {service.slug === "virtual-medical-receptionist" ? (
-                  <div className="overflow-hidden rounded-2xl bg-mint aspect-[4/3] shadow-sm">
-                    <Image
-                      src="/photos/front-desk-receptionist.jpg"
-                      alt="Virtual medical receptionist wearing a headset at a bright practice desk with monitor angled away"
-                      width={1200}
-                      height={900}
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                ) : (
-                  <div className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-7">
-                    <p className="text-[11px] font-bold tracking-[0.12em] text-teal uppercase">
-                      At a Glance
-                    </p>
-                    <h2 className="mt-1.5 font-display text-lg font-bold text-navy">
-                      What this role covers
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">
-                      {service.shortDescription}
-                    </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-navy">
-                      {service.tasks.slice(0, 3).map((t) => (
-                        <li key={t} className="flex items-start gap-2.5">
-                          <Check
-                            size={16}
-                            weight="bold"
-                            className="mt-0.5 shrink-0 text-teal"
-                            aria-hidden="true"
-                          />
-                          <span>{t}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                <FrontDeskHero />
               </div>
             </div>
           </div>
@@ -118,7 +82,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           aria-labelledby="tasks-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
                 Day-to-Day Execution
@@ -132,13 +96,13 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
             </div>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              {service.tasks.map((task, idx) => (
+              {service.tasks.map((task) => (
                 <div
                   key={task}
-                  className="flex items-start gap-4 rounded-xl border border-border bg-mint-soft/45 p-5 sm:p-6"
+                  className="group flex items-start gap-4 rounded-xl border border-border bg-mint-soft/45 p-5 transition-[border-color,background-color] duration-300 hover:border-teal/50 hover:bg-mint sm:p-6"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white font-display text-xs font-bold text-teal shadow-2xs ring-1 ring-border">
-                    0{idx + 1}
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-teal shadow-2xs ring-1 ring-border transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
+                    <Check size={16} weight="bold" aria-hidden="true" />
                   </span>
                   <p className="text-[0.95rem] leading-relaxed font-medium text-navy">
                     {task}
@@ -154,7 +118,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           aria-labelledby="workflow-heading"
           className="border-y border-border bg-mint py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="inline-block rounded-md bg-white px-2.5 py-1 text-[11px] font-bold tracking-wider text-teal uppercase">
@@ -169,25 +133,8 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
               </div>
             </div>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-4">
-              {service.workflow.map((step) => (
-                <div
-                  key={step.step}
-                  className="flex flex-col justify-between rounded-xl border border-teal/15 bg-white p-5 shadow-2xs"
-                >
-                  <div>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-teal font-display text-xs font-bold text-white">
-                      {step.step}
-                    </span>
-                    <h3 className="mt-4 font-display text-base font-bold text-navy">
-                      {step.label}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">
-                      {step.detail}
-                    </p>
-                  </div>
-                </div>
-              ))}
+            <div className="mt-10">
+              <WorkflowStepper steps={service.workflow} scene={FrontDeskScene} />
             </div>
           </div>
         </section>
@@ -197,7 +144,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           aria-labelledby="boundary-heading"
           className="bg-white py-14 sm:py-16"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="rounded-2xl bg-navy p-7 text-white sm:p-10">
               <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
@@ -215,12 +162,8 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                     {service.escalationBoundary}
                   </p>
                 </div>
+                <ShieldCheck size={120} weight="duotone" aria-hidden="true" className="hidden shrink-0 text-white/10 lg:block" />
 
-                <BookingButton
-                  location={`service_${service.slug}_boundary`}
-                  variant="inverted"
-                  className="shrink-0 px-6 py-3"
-                />
               </div>
             </div>
           </div>
@@ -231,7 +174,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           aria-labelledby="service-faq-heading"
           className="border-t border-border bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -245,7 +188,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                 </h2>
               </div>
               <div className="lg:col-span-8">
-                <InnerFaqList items={service.faqs} />
+                <ServiceFaq items={service.faqs} idPrefix="fd" />
               </div>
             </div>
           </div>
@@ -256,7 +199,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           aria-labelledby="related-heading"
           className="border-t border-border bg-mint-soft/50 py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="related-heading"
               className="font-display text-lg font-bold text-navy"
@@ -295,7 +238,9 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

@@ -275,9 +275,13 @@ export function HeroWorkspaceVisual() {
         {displayedService.id === "calls" && (
           <span
             aria-hidden="true"
-            className="animate-pc-pulse-ring pointer-events-none absolute top-4 right-4 h-8 w-8 rounded-full border-2 border-teal/50 bg-teal/15"
+            className="animate-pc-pulse-ring pointer-events-none absolute top-12 right-4 h-8 w-8 rounded-full border-2 border-teal/50 bg-teal/15"
           />
         )}
+
+        <span className="absolute top-3 right-3 rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-slate">
+          Illustrative example
+        </span>
 
         {/* Single Synchronized Contextual Overlay Pill */}
         <div

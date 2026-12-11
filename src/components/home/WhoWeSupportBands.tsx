@@ -13,7 +13,7 @@ export function WhoWeSupportBands() {
       aria-labelledby="who-we-support-heading"
       className="bg-white py-12 sm:py-14 lg:py-16"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -58,7 +58,7 @@ export function WhoWeSupportBands() {
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-teal shadow-2xs">
                     <HouseLine size={19} weight="duotone" aria-hidden="true" />
                   </span>
-                  <span className="text-[11px] font-bold tracking-[0.1em] text-teal uppercase">
+                  <span className="text-[11px] font-bold tracking-[0.1em] text-teal-hover uppercase">
                     Intake &amp; Orders
                   </span>
                 </div>

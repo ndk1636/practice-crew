@@ -6,7 +6,8 @@ import { WhoWeSupportBands } from "@/components/home/WhoWeSupportBands";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Boundaries } from "@/components/home/Boundaries";
 import { ProofCards } from "@/components/home/ProofCards";
-import { PricingTeaser } from "@/components/home/PricingTeaser";
+import { PricingSection } from "@/components/home/PricingSection";
+import { ProblemSolution } from "@/components/home/ProblemSolution";
 import { InsightsSection } from "@/components/home/InsightsSection";
 import { FAQ } from "@/components/home/FAQ";
 import { CTABanner } from "@/components/home/CTABanner";
@@ -19,7 +20,7 @@ import { HOME_FAQS } from "@/lib/home-content";
 export const metadata = buildPageMetadata({
   title: "Healthcare Virtual Assistants for Medical Practices – PracticeCrew",
   description:
-    "Dedicated healthcare virtual assistants to answer patient calls, schedule visits, process referrals, verify insurance, and handle back-office support.",
+    "Dedicated healthcare virtual assistants for US medical practices, home health and home care agencies: patient calls, scheduling, referrals and insurance.",
   canonicalPath: "/",
 });
 
@@ -33,13 +34,14 @@ export default function HomePage() {
 
       <main id="main-content" className="flex-1">
         <Hero />
+        <ProblemSolution />
         <ServiceCards />
         <WhoWeSupportBands />
         <HowItWorks />
         <Boundaries />
         <ProofCards />
-        <PricingTeaser />
         <InsightsSection />
+        <PricingSection />
         <FAQ />
         <CTABanner />
       </main>

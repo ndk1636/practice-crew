@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,21 +12,24 @@ import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
+import { InsuranceHero, InsuranceScene } from "@/components/service-pages/InsuranceVisuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
-import { InnerFaqList } from "@/components/inner/InnerFaqList";
-import { FaqJsonLd } from "@/lib/seo/json-ld";
+import { ServiceFaq } from "@/components/service-pages/ServiceFaq";
+import { WorkflowStepper } from "@/components/service-pages/WorkflowStepper";
+import { FaqJsonLd, ServiceJsonLd } from "@/lib/seo/json-ld";
 import type { ServiceItem } from "@/lib/wp/types";
 
 export function InsuranceAuthView({ service }: { service: ServiceItem }) {
   return (
     <>
       <FaqJsonLd faqs={service.faqs} />
+      <ServiceJsonLd service={service} />
       <Header />
 
       <main id="main-content" className="flex-1">
         {/* 1. Distinctive Hero with Insurance Verification Photography */}
         <section className="border-b border-border bg-white py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -65,17 +67,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-mint aspect-[4/3] shadow-[0_20px_50px_-24px_rgba(16,41,67,0.2)]">
-                  <Image
-                    src="/photos/insurance-verification-specialist.jpg"
-                    alt="Healthcare insurance verification specialist wearing a headset at a bright desk with monitor angled away"
-                    width={1200}
-                    height={900}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
+                <InsuranceHero />
               </div>
             </div>
           </div>
@@ -86,7 +78,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           aria-labelledby="coverage-scope-heading"
           className="bg-white py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
                 Administrative Scope
@@ -184,7 +176,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           aria-labelledby="auth-workflow-heading"
           className="border-y border-border bg-mint-soft/70 py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <span className="inline-block rounded-md border border-teal/20 bg-white px-2.5 py-1 text-[11px] font-bold tracking-wider text-teal uppercase">
               Illustrative example
             </span>
@@ -195,23 +187,8 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
               {service.workflowTitle}
             </h2>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-4">
-              {service.workflow.map((step) => (
-                <div
-                  key={step.step}
-                  className="rounded-xl border border-border bg-white p-5 shadow-2xs"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-teal font-display text-xs font-bold text-white">
-                    {step.step}
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-navy">
-                    {step.label}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">
-                    {step.detail}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-8">
+              <WorkflowStepper steps={service.workflow} scene={InsuranceScene} />
             </div>
           </div>
         </section>
@@ -221,7 +198,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           aria-labelledby="auth-boundaries-heading"
           className="bg-navy py-14 text-white sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-7 lg:col-span-6">
                 <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#7CE0DB] uppercase">
@@ -268,7 +245,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           aria-labelledby="auth-faq-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -282,7 +259,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
                 </h2>
               </div>
               <div className="lg:col-span-8">
-                <InnerFaqList items={service.faqs} />
+                <ServiceFaq items={service.faqs} idPrefix="ia" />
               </div>
             </div>
           </div>
@@ -293,7 +270,7 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           aria-labelledby="auth-related-heading"
           className="border-t border-border bg-mint-soft/55 py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="auth-related-heading"
               className="font-display text-lg font-bold text-navy"
@@ -341,7 +318,9 @@ export function InsuranceAuthView({ service }: { service: ServiceItem }) {
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

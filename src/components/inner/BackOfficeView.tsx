@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,9 +10,11 @@ import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
+import { BackOfficeHero, BackOfficeScene } from "@/components/service-pages/BackOfficeVisuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
-import { InnerFaqList } from "@/components/inner/InnerFaqList";
-import { FaqJsonLd } from "@/lib/seo/json-ld";
+import { ServiceFaq } from "@/components/service-pages/ServiceFaq";
+import { WorkflowStepper } from "@/components/service-pages/WorkflowStepper";
+import { FaqJsonLd, ServiceJsonLd } from "@/lib/seo/json-ld";
 import type { ServiceItem } from "@/lib/wp/types";
 
 const CORE_BACK_OFFICE_SERVICES = [
@@ -53,12 +54,13 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
   return (
     <>
       <FaqJsonLd faqs={service.faqs} />
+      <ServiceJsonLd service={service} />
       <Header />
 
       <main id="main-content" className="flex-1">
         {/* 1. Distinctive Deep Navy Split Hero */}
         <section className="bg-navy py-12 text-white sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               dark
               items={[
@@ -98,17 +100,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-lg">
-                  <Image
-                    src="/photos/medical-back-office-support.jpg"
-                    alt="Medical back-office administrative specialist organizing unmarked folders at a sunlit desk with monitor angled away"
-                    width={1200}
-                    height={900}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
+                <BackOfficeHero />
               </div>
             </div>
           </div>
@@ -119,7 +111,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           aria-labelledby="backoffice-tasks-heading"
           className="bg-white py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -168,7 +160,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           aria-labelledby="backoffice-workflow-heading"
           className="border-y border-border bg-mint py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <span className="inline-block rounded-md bg-white px-2.5 py-1 text-[11px] font-bold tracking-wider text-teal uppercase">
               Illustrative example
             </span>
@@ -179,23 +171,8 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
               {service.workflowTitle}
             </h2>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-4">
-              {service.workflow.map((step) => (
-                <div
-                  key={step.step}
-                  className="rounded-xl border border-teal/15 bg-white p-5 shadow-2xs"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-teal font-display text-xs font-bold text-white">
-                    {step.step}
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-navy">
-                    {step.label}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">
-                    {step.detail}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-8">
+              <WorkflowStepper steps={service.workflow} scene={BackOfficeScene} />
             </div>
           </div>
         </section>
@@ -205,7 +182,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           aria-labelledby="backoffice-boundaries-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid overflow-hidden rounded-2xl border border-border md:grid-cols-2">
               <div className="border-b border-border bg-mint-soft/75 p-7 sm:p-9 md:border-r md:border-b-0">
                 <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-teal uppercase">
@@ -246,7 +223,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           aria-labelledby="backoffice-faq-heading"
           className="border-t border-border bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -260,7 +237,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
                 </h2>
               </div>
               <div className="lg:col-span-8">
-                <InnerFaqList items={service.faqs} />
+                <ServiceFaq items={service.faqs} idPrefix="bo" />
               </div>
             </div>
           </div>
@@ -271,7 +248,7 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           aria-labelledby="backoffice-related-heading"
           className="border-t border-border bg-mint-soft/55 py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="backoffice-related-heading"
               className="font-display text-lg font-bold text-navy"
@@ -331,7 +308,9 @@ export function BackOfficeView({ service }: { service: ServiceItem }) {
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

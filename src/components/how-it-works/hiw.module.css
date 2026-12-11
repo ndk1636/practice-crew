@@ -1,0 +1,76 @@
+/*
+ * How It Works motion. Resting styles are the finished state, so nothing is
+ * hidden with reduced motion. Only transform and opacity are animated.
+ */
+
+/* Timeline dwell bar: its animationend advances the journey */
+.dwell {
+  transform-origin: left;
+  animation: fill 4500ms linear both;
+}
+
+.held {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.play .rise {
+  animation: rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.play .pop {
+  animation: pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Hero: one slow settle of the photograph, no loop */
+.settle {
+  animation: settle 9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+.notice {
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both;
+}
+
+.track {
+  transform-origin: left;
+  animation: fill 900ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dwell,
+  .play .rise,
+  .play .pop,
+  .settle,
+  .notice,
+  .track {
+    animation: none;
+  }
+}

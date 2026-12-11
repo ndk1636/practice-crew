@@ -18,7 +18,7 @@ export function Breadcrumbs({
   return (
     <>
       <BreadcrumbJsonLd items={items} />
-      <nav aria-label="Breadcrumb" className="mb-5">
+      <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
@@ -48,8 +48,8 @@ export function Breadcrumbs({
                     href={item.path}
                     className={
                       dark
-                        ? "text-white/75 transition-colors hover:text-white"
-                        : "text-slate transition-colors hover:text-navy"
+                        ? "inline-block py-1.5 text-white/75 transition-colors hover:text-white"
+                        : "inline-block py-1.5 text-slate transition-colors hover:text-navy"
                     }
                   >
                     {item.name}

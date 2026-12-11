@@ -88,9 +88,9 @@ export const SERVICES_SEED: ServiceItem[] = [
     ],
     iconKey: "front-desk",
     seo: {
-      title: "Virtual Medical Receptionist Services – PracticeCrew",
+      title: "Virtual Medical Receptionist & Front Desk Support – PracticeCrew",
       description:
-        "Get help with patient calls, appointment scheduling, confirmations and rescheduling from a dedicated virtual medical receptionist.",
+        "Dedicated virtual medical receptionist for patient calls, appointment scheduling, confirmations and rescheduling, working inside your practice's approved rules and escalation protocol.",
       canonicalPath: "/services/virtual-medical-receptionist/",
     },
   },
@@ -165,7 +165,7 @@ export const SERVICES_SEED: ServiceItem[] = [
     seo: {
       title: "Patient Intake & Referral Support – PracticeCrew",
       description:
-        "Get dedicated help logging referrals, requesting missing records and keeping referral sources updated.",
+        "Dedicated help logging referrals, auditing packets against your checklist, requesting missing records and keeping referral sources updated, while your team keeps every admission decision.",
       canonicalPath: "/services/patient-intake-referrals/",
     },
   },
@@ -238,9 +238,9 @@ export const SERVICES_SEED: ServiceItem[] = [
     ],
     iconKey: "insurance",
     seo: {
-      title: "Insurance Verification & Prior Authorization Support – PracticeCrew",
+      title: "Insurance Verification & Prior Auth Support – PracticeCrew",
       description:
-        "Delegate eligibility checks, benefits verification and administrative prior authorization follow-up.",
+        "Delegate eligibility checks, benefits verification and administrative prior authorization follow-up to a dedicated VA, with clinical justification staying with your practice.",
       canonicalPath: "/services/insurance-verification-prior-authorizations/",
     },
   },
@@ -319,7 +319,7 @@ export const SERVICES_SEED: ServiceItem[] = [
     seo: {
       title: "Medical Back-Office Support – PracticeCrew",
       description:
-        "Get dedicated help managing faxes, records requests, EHR updates and routine medical office tasks.",
+        "Dedicated help managing faxes, records requests, administrative EHR updates and daily task tracking, strictly within your approved permissions.",
       canonicalPath: "/services/medical-back-office-support/",
     },
   },

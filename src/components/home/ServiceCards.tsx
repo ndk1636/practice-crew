@@ -21,9 +21,9 @@ export function ServiceCards() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -42,6 +42,13 @@ export function ServiceCards() {
               Reliable, day-to-day administrative support so your in-house team
               can stay focused on patient care.
             </p>
+            <Link
+              href="/services/"
+              className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-teal hover:text-teal-hover lg:ml-auto lg:flex lg:max-w-sm"
+            >
+              Compare all four services
+              <ArrowRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

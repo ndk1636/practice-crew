@@ -43,7 +43,7 @@ export function SpecialtyDetailTemplate({
               : "border-b border-border bg-mint py-12 text-navy sm:py-16 lg:py-20"
           }
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               dark={isHomeCare}
               items={[
@@ -136,7 +136,7 @@ export function SpecialtyDetailTemplate({
           aria-labelledby="agency-tasks-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -184,7 +184,7 @@ export function SpecialtyDetailTemplate({
           aria-labelledby="scenario-heading"
           className="border-y border-border bg-mint-soft/60 py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <span className="inline-block rounded-md border border-teal/20 bg-white px-2.5 py-1 text-[11px] font-bold tracking-wider text-teal uppercase">
               Illustrative example
             </span>
@@ -228,7 +228,7 @@ export function SpecialtyDetailTemplate({
           aria-labelledby="specialty-faq-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -253,7 +253,7 @@ export function SpecialtyDetailTemplate({
           aria-labelledby="specialty-related-heading"
           className="border-t border-border bg-mint-soft/50 py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="specialty-related-heading"
               className="font-display text-lg font-bold text-navy"

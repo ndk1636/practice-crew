@@ -26,12 +26,9 @@ export const SITE_LINKS = {
 export const BOOKING_CTA = {
   label: "Book a 15-Minute Call",
   shortLabel: "Book a Call",
-  // Temporary working fallback until NEXT_PUBLIC_BOOKING_URL or /contact/ is live
-  href:
-    process.env.NEXT_PUBLIC_BOOKING_URL ||
-    "mailto:hello@practicecrew.net?subject=15-Minute%20Discovery%20Call%20Request",
-  fallbackHref:
-    "mailto:hello@practicecrew.net?subject=15-Minute%20Discovery%20Call%20Request",
+  // Until NEXT_PUBLIC_BOOKING_URL is configured, booking goes to the contact page
+  href: process.env.NEXT_PUBLIC_BOOKING_URL || "/contact/",
+  fallbackHref: "/contact/",
 } as const;
 
 export interface NavServiceLink {
@@ -496,4 +493,46 @@ export const FOOTER_CONTENT = {
   phiNotice:
     "Please do not include patient health information (PHI) in website inquiry forms or emails.",
   email: "hello@practicecrew.net",
+} as const;
+
+export const PROBLEM_CONTENT = {
+  eyebrow: "YOUR PRACTICE NEEDS ROOM TO GROW",
+  heading:
+    "More Patients. More Responsibilities. Not Enough Hours in the Day.",
+  paragraphs: [
+    "Running a healthcare practice involves much more than patient appointments. Every day brings incoming calls, scheduling requests, patient inquiries, referral coordination, insurance verification, authorization follow-ups, and administrative responsibilities.",
+    "When these tasks compete for your team's attention, important workflows can slow down.",
+    "Practice Crew provides dedicated healthcare virtual assistants to take care of the administrative workload, helping your practice stay organized, responsive, and focused on delivering quality patient care.",
+  ],
+  ctaLabel: "Find Your Virtual Assistant",
+  /** Taken from the first paragraph; drives the workload illustration. */
+  workload: [
+    "Incoming calls",
+    "Scheduling requests",
+    "Patient inquiries",
+    "Referral coordination",
+    "Insurance verification",
+    "Authorization follow-ups",
+  ],
+} as const;
+
+export const PRICING_CONTENT = {
+  eyebrow: "SIMPLE AND FLEXIBLE STAFFING",
+  heading: "Healthcare Support That Fits Your Practice and Your Budget.",
+  paragraphs: [
+    "Whether you need assistance with a specific administrative function or ongoing support for your daily operations, Practice Crew helps you find a staffing arrangement that fits your requirements.",
+    "Our pricing is structured around your selected support, working hours, and operational needs.",
+  ],
+  price: { prefix: "Starting at", amount: "$10", unit: "/hour" },
+  expectHeading: "What to Expect",
+  expectations: [
+    "Dedicated virtual assistant options",
+    "Flexible support arrangements",
+    "Healthcare-focused administrative assistance",
+    "Support tailored to your workflow requirements",
+    "Clear pricing based on your staffing needs",
+  ],
+  ctaLabel: "Get Your Custom Quote",
+  disclaimer:
+    "Contact our team to discuss availability, minimum hours, candidate selection, replacement arrangements, and onboarding terms.",
 } as const;

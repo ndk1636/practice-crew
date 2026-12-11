@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,9 +13,11 @@ import { Footer } from "@/components/home/Footer";
 import { CTABanner } from "@/components/home/CTABanner";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { BookingButton } from "@/components/home/BookingButton";
+import { IntakeHero, IntakeScene } from "@/components/service-pages/IntakeVisuals";
 import { Breadcrumbs } from "@/components/inner/Breadcrumbs";
-import { InnerFaqList } from "@/components/inner/InnerFaqList";
-import { FaqJsonLd } from "@/lib/seo/json-ld";
+import { ServiceFaq } from "@/components/service-pages/ServiceFaq";
+import { WorkflowStepper } from "@/components/service-pages/WorkflowStepper";
+import { FaqJsonLd, ServiceJsonLd } from "@/lib/seo/json-ld";
 import type { ServiceItem } from "@/lib/wp/types";
 
 const INTAKE_PILLARS = [
@@ -56,12 +57,13 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
   return (
     <>
       <FaqJsonLd faqs={service.faqs} />
+      <ServiceJsonLd service={service} />
       <Header />
 
       <main id="main-content" className="flex-1">
         {/* 1. Distinctive Hero with Referral/Intake Coordinator Photography */}
         <section className="border-b border-border bg-gradient-to-br from-white via-[#F6FBFA] to-mint/75 py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
@@ -99,17 +101,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-white aspect-[4/3] shadow-[0_20px_50px_-24px_rgba(16,41,67,0.22)]">
-                  <Image
-                    src="/photos/intake-referral-coordinator.jpg"
-                    alt="Healthcare intake coordinator organizing unmarked referral folders at a bright desk with laptop angled away"
-                    width={1200}
-                    height={900}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
+                <IntakeHero />
               </div>
             </div>
           </div>
@@ -120,7 +112,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           aria-labelledby="intake-pillars-heading"
           className="bg-white py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
                 What Your Intake VA Handles
@@ -175,9 +167,9 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           aria-labelledby="intake-workflow-heading"
           className="border-y border-border bg-mint py-14 sm:py-18 lg:py-20"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
+            <div>
+              <div className="max-w-2xl">
                 <span className="inline-block rounded-md bg-white px-2.5 py-1 text-[11px] font-bold tracking-wider text-teal uppercase">
                   Illustrative example
                 </span>
@@ -195,27 +187,8 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
                 </p>
               </div>
 
-              <div className="lg:col-span-7">
-                <ol className="relative space-y-4 before:absolute before:top-6 before:bottom-6 before:left-[19px] before:w-px before:bg-teal/30">
-                  {service.workflow.map((step) => (
-                    <li
-                      key={step.step}
-                      className="relative flex items-start gap-4"
-                    >
-                      <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal font-display text-sm font-bold text-white ring-4 ring-mint">
-                        {step.step}
-                      </span>
-                      <div className="flex-1 rounded-xl border border-teal/15 bg-white p-5 shadow-2xs">
-                        <h3 className="font-display text-base font-bold text-navy">
-                          {step.label}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate">
-                          {step.detail}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+              <div className="mt-10">
+                <WorkflowStepper steps={service.workflow} scene={IntakeScene} />
               </div>
             </div>
           </div>
@@ -226,7 +199,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           aria-labelledby="intake-ownership-heading"
           className="bg-navy py-14 text-white sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-[#7CE0DB] uppercase">
@@ -244,14 +217,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
                 </p>
               </div>
 
-              <div className="lg:col-span-5 lg:text-right">
-                <BookingButton
-                  location="service_intake_boundary"
-                  variant="inverted"
-                  className="px-6 py-3.5"
-                />
               </div>
-            </div>
           </div>
         </section>
 
@@ -260,7 +226,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           aria-labelledby="intake-faq-heading"
           className="bg-white py-14 sm:py-18"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-teal uppercase">
@@ -274,7 +240,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
                 </h2>
               </div>
               <div className="lg:col-span-8">
-                <InnerFaqList items={service.faqs} />
+                <ServiceFaq items={service.faqs} idPrefix="in" />
               </div>
             </div>
           </div>
@@ -285,7 +251,7 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           aria-labelledby="intake-related-heading"
           className="border-t border-border bg-mint-soft/55 py-12"
         >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[1240px] min-[1700px]:max-w-[1400px] px-5 sm:px-8 lg:px-10">
             <h2
               id="intake-related-heading"
               className="font-display text-lg font-bold text-navy"
@@ -333,7 +299,9 @@ export function IntakeReferralsView({ service }: { service: ServiceItem }) {
           </div>
         </section>
 
-        <CTABanner />
+        <div className="pt-12">
+          <CTABanner />
+        </div>
       </main>
 
       <Footer />

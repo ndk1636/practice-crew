@@ -116,3 +116,26 @@ export function FaqJsonLd({ faqs }: { faqs: FaqItem[] }) {
     />
   );
 }
+
+export function ServiceJsonLd({ service }: { service: ServiceItem }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.h1,
+    description: service.shortDescription,
+    url: `${SITE_CONFIG.domain}${service.href}`,
+    provider: {
+      "@type": "Organization",
+      name: SITE_CONFIG.brandName,
+      url: `${SITE_CONFIG.domain}/`,
+    },
+    areaServed: "US",
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
